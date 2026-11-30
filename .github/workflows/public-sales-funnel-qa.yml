@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   browser-qa:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout requested source
@@ -24,6 +24,7 @@ jobs:
         run: |
           node --check worker-public.js
           node --check site/app.js
+          node --check site/marketing-hub.js
           node --check site/checkout.js
           node --check scripts/qa-public.mjs
       - name: Install pinned browser test dependency

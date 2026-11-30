@@ -42,6 +42,13 @@ try {
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://nadmo.id/');
       assert.equal((await page.locator('.floating-contact').getAttribute('href'))?.startsWith('https://wa.me/'),true);
       assert.equal(await page.locator('#business-portfolio .personal-sample').count()>=2,true);
+      assert.equal(await page.locator('#marketingProjectGrid .marketing-card').count(),14,'New public project catalog should have 14 projects');
+      assert.equal(await page.locator('#businessSlider .business-slide').count(),8,'All 8 centrally managed advertisements must render');
+      assert.ok(await page.locator('#marketingProjectGrid').getByText('PAPA SAUCE LAB').count()>0,'Papa Sauce Lab case study must appear');
+      assert.equal(await page.getByText('Arakkadabra').count(),0,'Excluded brand must not be promoted');
+      await page.locator('#marketingProjectFilters button[data-filter="systems"]').click();
+      assert.equal(await page.locator('#marketingProjectGrid .marketing-card:visible').count(),3,'System filter must show operational/integrated systems only');
+      await page.locator('#marketingProjectFilters button[data-filter="all"]').click();
       const body = await page.locator('body').innerText();
       assert.ok(!/KAI\s+(?:TRADE|KASINO)/i.test(body),'Retired products must not appear publicly');
       await openNav(page,view.isMobile);
